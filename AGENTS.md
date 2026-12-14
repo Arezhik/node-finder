@@ -6,7 +6,7 @@ Node Finder is a single-app repo. The Mac app is `App/`. Shared logic that must 
 
 - `App/project.yml` is the source of truth for `App/NodeFinder.xcodeproj`. Never hand-edit `project.pbxproj`. Regenerate with XcodeGen (`scripts/verify-linux.sh` does this and fails if the project changes).
 - The package is named `NodeFinderKit`, not `NodeFinder`. The Xcode project and the package must not share a name.
-- Core code has no AppKit, SwiftUI, or SwiftData. The app target holds the SwiftUI shell and the SwiftData placeholder.
+- Core code has no AppKit, SwiftUI, or SwiftData. NodeFinderModels is the Apple-only SwiftData target (empty on Linux via canImport). The app target holds the SwiftUI shell.
 
 ## Checks
 

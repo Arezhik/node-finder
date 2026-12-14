@@ -13,7 +13,8 @@ let package = Package(
         .macOS("15.0")
     ],
     products: [
-        .library(name: "NodeFinderCore", targets: ["NodeFinderCore"])
+        .library(name: "NodeFinderCore", targets: ["NodeFinderCore"]),
+        .library(name: "NodeFinderModels", targets: ["NodeFinderModels"])
     ],
     targets: [
         .target(
@@ -21,10 +22,22 @@ let package = Package(
             path: "Sources/NodeFinderCore",
             swiftSettings: swiftSettings
         ),
+        .target(
+            name: "NodeFinderModels",
+            dependencies: ["NodeFinderCore"],
+            path: "Sources/NodeFinderModels",
+            swiftSettings: swiftSettings
+        ),
         .testTarget(
             name: "NodeFinderCoreTests",
             dependencies: ["NodeFinderCore"],
             path: "Tests/NodeFinderCoreTests",
+            swiftSettings: swiftSettings
+        ),
+        .testTarget(
+            name: "NodeFinderModelsTests",
+            dependencies: ["NodeFinderModels", "NodeFinderCore"],
+            path: "Tests/NodeFinderModelsTests",
             swiftSettings: swiftSettings
         )
     ]
