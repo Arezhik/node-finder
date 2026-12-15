@@ -3,7 +3,7 @@ import SwiftData
 
 /// Frozen phase-1 schema: the empty placeholder only.
 public enum NodeFinderSchemaV1: VersionedSchema {
-    public static var versionIdentifier = Schema.Version(1, 0, 0)
+    public static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [ShellPlaceholder.self]
@@ -17,7 +17,7 @@ public enum NodeFinderSchemaV1: VersionedSchema {
 
 /// Phase-2 schema: the placeholder plus the cartridge, ladder, and library models.
 public enum NodeFinderSchemaV2: VersionedSchema {
-    public static var versionIdentifier = Schema.Version(2, 0, 0)
+    public static var versionIdentifier: Schema.Version { Schema.Version(2, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [
