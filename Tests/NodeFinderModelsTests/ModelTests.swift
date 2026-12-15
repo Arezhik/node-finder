@@ -215,6 +215,12 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<SeatingDepthTest>()), 0)
     }
 
+    func testStoreURLIsNamedNodeFinderStore() {
+        let url = NodeFinderStore.storeURL
+        XCTAssertEqual(url.lastPathComponent, "NodeFinder.store")
+        XCTAssertFalse(url.path(percentEncoded: false).contains("default.store"))
+    }
+
     private func makeLoad(
         charge: Double,
         fps: [Double],

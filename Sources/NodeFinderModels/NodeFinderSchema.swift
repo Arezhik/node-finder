@@ -1,4 +1,5 @@
 #if canImport(SwiftData)
+import Foundation
 import SwiftData
 
 /// Frozen phase-1 schema: the empty placeholder only.
@@ -52,14 +53,45 @@ public enum NodeFinderMigrationPlan: SchemaMigrationPlan {
 }
 
 public enum NodeFinderStore {
-    /// CloudKit stays off. Pass `inMemory` for tests.
+    /// On-disk store file. Never the generic `default.store`.
+    public static let storeFileName = "NodeFinder.store"
+
+    /// Application Support inside the sandbox container when the app is sandboxed.
+    /// Computed so it is not shared mutable state.
+    public static var storeURL: URL {
+        let base = try! FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+        return base.appendingPathComponent(storeFileName, isDirectory: false)
+    }
+
+    /// CloudKit stays off. Pass `inMemory` for tests (no URL).
     public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
         let schema = Schema(versionedSchema: NodeFinderSchemaV2.self)
-        let configuration = ModelConfiguration(
-            schema: schema,
-            isStoredInMemoryOnly: inMemory,
-            cloudKitDatabase: .none
-        )
+        let configuration: ModelConfiguration
+        if inMemory {
+            configuration = ModelConfiguration(
+                "NodeFinder",
+                schema: schema,
+                isStoredInMemoryOnly: true,
+                cloudKitDatabase: .none
+            )
+        } else {
+            let url = storeURL
+            try FileManager.default.createDirectory(
+                at: url.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            configuration = ModelConfiguration(
+                "NodeFinder",
+                schema: schema,
+                url: url,
+                cloudKitDatabase: .none
+            )
+        }
         return try ModelContainer(
             for: schema,
             migrationPlan: NodeFinderMigrationPlan.self,
