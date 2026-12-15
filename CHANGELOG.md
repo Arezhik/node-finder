@@ -4,6 +4,10 @@ All notable changes to this app. Format: https://keepachangelog.com/en/1.1.0/ Ve
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14 (build 3)
+### Fixed
+- Phase 3 PR A: Garmin Xero .xlsx import engine, AMP list parser and schema V3 (ladder AMP threshold, lot text fields); no visible change.
+
 ## [0.1.1] - 2026-12-14 (build 2)
 ### Fixed
 - Phase 2: data model and statistics (SwiftData models, mean, SD, ES and node rule); no visible change.

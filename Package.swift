@@ -14,7 +14,11 @@ let package = Package(
     ],
     products: [
         .library(name: "NodeFinderCore", targets: ["NodeFinderCore"]),
-        .library(name: "NodeFinderModels", targets: ["NodeFinderModels"])
+        .library(name: "NodeFinderModels", targets: ["NodeFinderModels"]),
+        .library(name: "NodeFinderImport", targets: ["NodeFinderImport"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/CoreOffice/CoreXLSX.git", exact: "0.14.2")
     ],
     targets: [
         .target(
@@ -38,6 +42,21 @@ let package = Package(
             name: "NodeFinderModelsTests",
             dependencies: ["NodeFinderModels", "NodeFinderCore"],
             path: "Tests/NodeFinderModelsTests",
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "NodeFinderImport",
+            dependencies: [
+                "NodeFinderCore",
+                .product(name: "CoreXLSX", package: "CoreXLSX")
+            ],
+            path: "Sources/NodeFinderImport",
+            swiftSettings: swiftSettings
+        ),
+        .testTarget(
+            name: "NodeFinderImportTests",
+            dependencies: ["NodeFinderImport", "NodeFinderCore"],
+            path: "Tests/NodeFinderImportTests",
             swiftSettings: swiftSettings
         )
     ]

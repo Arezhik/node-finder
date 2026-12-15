@@ -11,6 +11,7 @@ public final class Load {
     public var groupSize: Double?
     public var note: String = ""
     public var crimp: String = ""
+    public var importSourceName: String = ""
 
     @Relationship(deleteRule: .cascade, inverse: \Shot.load)
     public var shots: [Shot] = []
@@ -35,7 +36,8 @@ public final class Load {
         oal: Double? = nil,
         groupSize: Double? = nil,
         note: String = "",
-        crimp: String = ""
+        crimp: String = "",
+        importSourceName: String = ""
     ) {
         self.charge = charge
         self.offLandsDistance = offLandsDistance
@@ -43,6 +45,7 @@ public final class Load {
         self.groupSize = groupSize
         self.note = note
         self.crimp = crimp
+        self.importSourceName = importSourceName
     }
 
     /// Charge step for the node rule. Seating-depth steps without a charge are omitted.
