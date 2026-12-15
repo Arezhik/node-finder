@@ -4,6 +4,11 @@ All notable changes to this app. Format: https://keepachangelog.com/en/1.1.0/ Ve
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14 (build 2)
+### Fixed
+- Phase 2: data model and statistics (SwiftData models, mean, SD, ES and node rule); no visible change.
+- Signed CI builds with the sandbox entitlements as one universal build, and the data store is now an explicit NodeFinder.store.
+
 ## [0.1.0] - 2026-12-13 (build 1)
 
 ### Added

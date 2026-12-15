@@ -106,9 +106,11 @@ jobs:
             -derivedDataPath "$GITHUB_WORKSPACE/build" \
             ARCHS="arm64 x86_64" \
             ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=YES \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGN_ENTITLEMENTS="$GITHUB_WORKSPACE/App/NodeFinder.entitlements" \
+            ENABLE_HARDENED_RUNTIME=NO \
             build
 
       - name: Verify both architectures and zip
@@ -148,14 +150,28 @@ jobs:
             echo "network entitlements are not allowed"
             exit 1
           fi
-          ENT="$(codesign -d --entitlements :- "$APP" 2>/dev/null || true)"
-          if [ -n "$ENT" ]; then
-            echo "$ENT" | grep -q 'com.apple.security.app-sandbox'
-            if echo "$ENT" | grep -q 'com.apple.security.network'; then
-              echo "built app has a network entitlement"
-              exit 1
-            fi
+          codesign --verify --strict --deep --verbose=2 "$APP"
+          ENT="$(codesign -d --entitlements - "$APP" 2>&1)"
+          echo "$ENT"
+          echo "$ENT" | grep -q 'com.apple.security.app-sandbox'
+          echo "$ENT" | grep -q 'com.apple.security.files.user-selected.read-write'
+          if echo "$ENT" | grep -q 'com.apple.security.network'; then
+            echo "built app has a network entitlement"
+            exit 1
           fi
+          SIGN_INFO="$(codesign -dv "$APP" 2>&1)"
+          echo "$SIGN_INFO"
+          echo "$SIGN_INFO" | grep -q "Sealed Resources"
+          echo "$SIGN_INFO" | grep -q "Info.plist entries="
+          if echo "$SIGN_INFO" | grep -q "Info.plist=not bound"; then
+            echo "Info.plist is not bound into the signature"
+            exit 1
+          fi
+          if echo "$SIGN_INFO" | grep -q "linker-signed"; then
+            echo "signature is linker-signed only"
+            exit 1
+          fi
+          test -d "$APP/Contents/_CodeSignature"
           VERSION="$(grep -m1 'MARKETING_VERSION' App/project.yml | sed -E 's/.*"([^"]+)".*/\1/')"
           ZIP="$GITHUB_WORKSPACE/NodeFinder-${VERSION}-universal.zip"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"

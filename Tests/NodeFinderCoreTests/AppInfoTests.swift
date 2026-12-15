@@ -5,9 +5,9 @@ final class AppInfoTests: XCTestCase {
     func testAppIdentity() {
         XCTAssertEqual(AppInfo.name, "Node Finder")
         XCTAssertEqual(AppInfo.bundleIdentifier, "com.arezhik.NodeFinder")
-        XCTAssertEqual(AppInfo.marketingVersion, "0.1.0")
-        XCTAssertEqual(AppInfo.buildNumber, 1)
-        XCTAssertEqual(AppInfo.versionLabel, "0.1.0 (1)")
+        XCTAssertEqual(AppInfo.marketingVersion, "0.1.1")
+        XCTAssertEqual(AppInfo.buildNumber, 2)
+        XCTAssertEqual(AppInfo.versionLabel, "0.1.1 (2)")
     }
 
     func testSevenTitlesInOrder() {

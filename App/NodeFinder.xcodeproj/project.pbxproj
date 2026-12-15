@@ -7,27 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		079527361E304614944CDBF6 /* ShellPlaceholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CCCCDCB418C4445867CC3F /* ShellPlaceholder.swift */; };
 		38B6493C6E2A9C6B08E96BC8 /* RootSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */; };
+		39B3663A326FB54DDEF66BAB /* GroupStatisticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */; };
 		57FEE2A615F69E3F4F2AD780 /* NodeFinderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0DCDBA176321535917AF0205 /* NodeFinderCore */; };
 		5BBA67DBC6D7E62DE1333836 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31B26216BADE5574F1F665C /* AppInfoTests.swift */; };
 		74CD987D8B65705B2A95741F /* ShellEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */; };
 		88A774A9FF7E81EBA7944272 /* ShellViewCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */; };
+		9CAA298000C2CF47F15D40DE /* NodeFinderModels in Frameworks */ = {isa = PBXBuildFile; productRef = FED8D04D0D115DBF9E245461 /* NodeFinderModels */; };
+		9EC28FC3CE31EEA50F19FA16 /* NodeFinderModels in Frameworks */ = {isa = PBXBuildFile; productRef = D23E051E1C7670D95D3D01A4 /* NodeFinderModels */; };
 		A4B8AA031C4F5B1AB46022D0 /* ShellPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3D88C1F4830D03503E746D /* ShellPageTests.swift */; };
 		A5B9935B38ECB3016F0FF291 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F102BF3001DB70BF353FE722 /* Assets.xcassets */; };
+		B560EAF1B2793693D0B5A709 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A13939D32941FD946C141D /* ModelTests.swift */; };
 		D35DC84D05A8319DF1169660 /* NodeFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CEE513A870538357B97B220 /* NodeFinderApp.swift */; };
 		F034C86634E992512781C9D9 /* NodeFinderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 29E7E264E4E999840EC0070E /* NodeFinderCore */; };
+		F2C54D54F9C16292C6CC8348 /* NodeRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		06A13939D32941FD946C141D /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
 		0CEE513A870538357B97B220 /* NodeFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeFinderApp.swift; sourceTree = "<group>"; };
-		24CFFBEC7F458E3696BF828B /* repo-wt-issue3 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "repo-wt-issue3"; path = ..; sourceTree = SOURCE_ROOT; };
+		2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeRuleTests.swift; sourceTree = "<group>"; };
 		2746F6413E9118B8E907F2A0 /* NodeFinderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NodeFinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		58DF42756777E7CBDDBABD49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootSplitView.swift; sourceTree = "<group>"; };
 		7C6457E39FEC1FF3ED5EDC98 /* NodeFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NodeFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellViewCommands.swift; sourceTree = "<group>"; };
-		B4CCCCDCB418C4445867CC3F /* ShellPlaceholder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellPlaceholder.swift; sourceTree = "<group>"; };
+		AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupStatisticsTests.swift; sourceTree = "<group>"; };
+		BD0C6273282BA4FEC6E65EAD /* repo-wt-issue4 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "repo-wt-issue4"; path = ..; sourceTree = SOURCE_ROOT; };
 		C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellEmptyState.swift; sourceTree = "<group>"; };
 		CE3D88C1F4830D03503E746D /* ShellPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellPageTests.swift; sourceTree = "<group>"; };
 		D31B26216BADE5574F1F665C /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
@@ -40,6 +46,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				57FEE2A615F69E3F4F2AD780 /* NodeFinderCore in Frameworks */,
+				9EC28FC3CE31EEA50F19FA16 /* NodeFinderModels in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -48,12 +55,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				F034C86634E992512781C9D9 /* NodeFinderCore in Frameworks */,
+				9CAA298000C2CF47F15D40DE /* NodeFinderModels in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		757D555966E407FFE9128D38 /* NodeFinderModelsTests */ = {
+			isa = PBXGroup;
+			children = (
+				06A13939D32941FD946C141D /* ModelTests.swift */,
+			);
+			name = NodeFinderModelsTests;
+			path = ../Tests/NodeFinderModelsTests;
+			sourceTree = "<group>";
+		};
 		AA1313E5F24CDD027999F0EA /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -61,7 +78,6 @@
 				0CEE513A870538357B97B220 /* NodeFinderApp.swift */,
 				6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */,
 				C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */,
-				B4CCCCDCB418C4445867CC3F /* ShellPlaceholder.swift */,
 				7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */,
 			);
 			name = App;
@@ -74,6 +90,7 @@
 				F102BF3001DB70BF353FE722 /* Assets.xcassets */,
 				AA1313E5F24CDD027999F0EA /* App */,
 				EB68EC628D146C687493C378 /* NodeFinderCoreTests */,
+				757D555966E407FFE9128D38 /* NodeFinderModelsTests */,
 				DF2E8A128F14DBA6F45BCA34 /* Packages */,
 				E429816207E8ABD853EAF1B7 /* Products */,
 			);
@@ -82,7 +99,7 @@
 		DF2E8A128F14DBA6F45BCA34 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				24CFFBEC7F458E3696BF828B /* repo-wt-issue3 */,
+				BD0C6273282BA4FEC6E65EAD /* repo-wt-issue4 */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -100,6 +117,8 @@
 			isa = PBXGroup;
 			children = (
 				D31B26216BADE5574F1F665C /* AppInfoTests.swift */,
+				AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */,
+				2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */,
 				CE3D88C1F4830D03503E746D /* ShellPageTests.swift */,
 			);
 			name = NodeFinderCoreTests;
@@ -123,6 +142,7 @@
 			name = NodeFinderTests;
 			packageProductDependencies = (
 				0DCDBA176321535917AF0205 /* NodeFinderCore */,
+				D23E051E1C7670D95D3D01A4 /* NodeFinderModels */,
 			);
 			productName = NodeFinderTests;
 			productReference = 2746F6413E9118B8E907F2A0 /* NodeFinderTests.xctest */;
@@ -143,6 +163,7 @@
 			name = NodeFinder;
 			packageProductDependencies = (
 				29E7E264E4E999840EC0070E /* NodeFinderCore */,
+				FED8D04D0D115DBF9E245461 /* NodeFinderModels */,
 			);
 			productName = NodeFinder;
 			productReference = 7C6457E39FEC1FF3ED5EDC98 /* NodeFinder.app */;
@@ -205,6 +226,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				5BBA67DBC6D7E62DE1333836 /* AppInfoTests.swift in Sources */,
+				39B3663A326FB54DDEF66BAB /* GroupStatisticsTests.swift in Sources */,
+				B560EAF1B2793693D0B5A709 /* ModelTests.swift in Sources */,
+				F2C54D54F9C16292C6CC8348 /* NodeRuleTests.swift in Sources */,
 				A4B8AA031C4F5B1AB46022D0 /* ShellPageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -216,7 +240,6 @@
 				D35DC84D05A8319DF1169660 /* NodeFinderApp.swift in Sources */,
 				38B6493C6E2A9C6B08E96BC8 /* RootSplitView.swift in Sources */,
 				74CD987D8B65705B2A95741F /* ShellEmptyState.swift in Sources */,
-				079527361E304614944CDBF6 /* ShellPlaceholder.swift in Sources */,
 				88A774A9FF7E81EBA7944272 /* ShellViewCommands.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -239,7 +262,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -251,7 +274,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;
@@ -274,7 +297,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -286,7 +309,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;
@@ -523,6 +546,14 @@
 		29E7E264E4E999840EC0070E /* NodeFinderCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = NodeFinderCore;
+		};
+		D23E051E1C7670D95D3D01A4 /* NodeFinderModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NodeFinderModels;
+		};
+		FED8D04D0D115DBF9E245461 /* NodeFinderModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NodeFinderModels;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
