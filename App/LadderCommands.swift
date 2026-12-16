@@ -10,6 +10,9 @@ struct LadderMenuBridge {
     var onRename: (() -> Void)?
     var onDeleteLadder: (() -> Void)?
     var onDeleteCartridge: (() -> Void)?
+    var onEditStep: (() -> Void)?
+    var onShowRows: (() -> Void)?
+    var onShowCards: (() -> Void)?
 }
 
 struct LadderMenuBridgeKey: FocusedValueKey {
@@ -43,11 +46,31 @@ struct LadderCommands: Commands {
         }
 
         CommandGroup(after: .pasteboard) {
+            Button(LadderCopy.editStepMenu) {
+                bridge?.onEditStep?()
+            }
+            .disabled(bridge?.onEditStep == nil)
+
             Button(LadderCopy.deleteStep) {
                 bridge?.onDeleteStep?()
             }
             .keyboardShortcut(.delete, modifiers: .command)
             .disabled(bridge?.onDeleteStep == nil)
+        }
+
+        CommandGroup(after: .sidebar) {
+            Divider()
+            Button(LadderCopy.showRows) {
+                bridge?.onShowRows?()
+            }
+            .keyboardShortcut("1", modifiers: [.option, .command])
+            .disabled(bridge?.onShowRows == nil)
+
+            Button(LadderCopy.showCards) {
+                bridge?.onShowCards?()
+            }
+            .keyboardShortcut("2", modifiers: [.option, .command])
+            .disabled(bridge?.onShowCards == nil)
         }
 
         CommandMenu(LadderCopy.cartridgeMenu) {

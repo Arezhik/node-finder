@@ -6,6 +6,7 @@ enum ShellColor {
     static let ink = Color("Ink")
     static let muted = Color("Muted")
     static let line = Color("Line")
+    static let brass = Color("BrassSoft")
 }
 
 /// One empty state: a 40 pt symbol hidden from VoiceOver, a serif title, and a secondary line.

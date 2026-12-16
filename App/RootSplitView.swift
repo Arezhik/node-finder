@@ -12,10 +12,13 @@ struct RootSplitView: View {
     /// No cartridge is selected at launch.
     @State private var selectedCartridgeID: PersistentIdentifier?
     @State private var selectedStepID: PersistentIdentifier?
+    /// Cards is the default. Not stored across launches.
+    @State private var ladderLayout: LadderLayout = .cards
     @State private var showingNewCartridge = false
     @State private var showingRename = false
     @State private var showingStartLadder = false
     @State private var showingLogGroup = false
+    @State private var showingEditStep = false
     @State private var logGroupOpensImporter = false
     @State private var showingDeleteStep = false
     @State private var showingDeleteLadder = false
@@ -26,6 +29,7 @@ struct RootSplitView: View {
 
     @Query(sort: \Cartridge.name) private var cartridges: [Cartridge]
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.undoManager) private var undoManager
 
     private enum SaveRetry {
         case deleteStep(PersistentIdentifier)
@@ -48,6 +52,7 @@ struct RootSplitView: View {
         .accessibilityIdentifier(ShellPage.windowAccessibilityIdentifier)
         .focusedSceneValue(\.shellPageSelection, $selection)
         .focusedSceneValue(\.ladderMenuBridge, menuBridge)
+        .onAppear(perform: adoptUndoManager)
         .sheet(isPresented: $showingNewCartridge) {
             NewCartridgeSheet(existingNames: cartridges.map(\.name)) { created in
                 selectedCartridgeID = created.persistentModelID
@@ -75,6 +80,11 @@ struct RootSplitView: View {
                     cartridgeName: selectedCartridge.name,
                     openImporter: $logGroupOpensImporter
                 )
+            }
+        }
+        .sheet(isPresented: $showingEditStep) {
+            if let selectedLoad {
+                EditStepSheet(load: selectedLoad)
             }
         }
         .ladderDeleteStepAlert(
@@ -143,8 +153,24 @@ struct RootSplitView: View {
             onDeleteCartridge: selectedCartridge == nil ? nil : {
                 deleteCartridgeID = selectedCartridgeID
                 showingDeleteCartridge = true
-            }
+            },
+            onEditStep: selectedStepID == nil ? nil : { showingEditStep = true },
+            onShowRows: { ladderLayout = .rows },
+            onShowCards: { ladderLayout = .cards }
         )
+    }
+
+    private func adoptUndoManager() {
+        if let undoManager {
+            modelContext.undoManager = undoManager
+        } else if modelContext.undoManager == nil {
+            modelContext.undoManager = UndoManager()
+        }
+    }
+
+    private var selectedLoad: Load? {
+        guard let selectedStepID else { return nil }
+        return load(id: selectedStepID)
     }
 
     private var sidebar: some View {
@@ -264,9 +290,11 @@ struct RootSplitView: View {
                     hasCartridges: !cartridges.isEmpty,
                     cartridge: selectedCartridge,
                     selectedStepID: $selectedStepID,
+                    layout: $ladderLayout,
                     onNewCartridge: { showingNewCartridge = true },
                     onStartLadder: { showingStartLadder = true },
                     onLogGroup: { openLogGroup(importing: false) },
+                    onEditStep: { showingEditStep = true },
                     onDeleteStep: { id in
                         selectedStepID = id
                         showingDeleteStep = true
@@ -308,13 +336,19 @@ struct RootSplitView: View {
     }
 
     private var inspector: some View {
-        ShellEmptyState(
-            symbolName: ShellPage.inspectorSymbolName,
-            title: selection.inspectorTitle,
-            line: selection.inspectorLine,
-            accessibilityIdentifier: ShellPage.inspectorEmptyStateAccessibilityIdentifier,
-            accessibilityLabel: selection.inspectorAccessibilityLabel
-        )
+        Group {
+            if selection == .chargeLadder, let load = selectedLoad, let ladder = currentLadder {
+                LoadInspectorView(load: load, ladder: ladder)
+            } else {
+                ShellEmptyState(
+                    symbolName: ShellPage.inspectorSymbolName,
+                    title: selection.inspectorTitle,
+                    line: selection.inspectorLine,
+                    accessibilityIdentifier: ShellPage.inspectorEmptyStateAccessibilityIdentifier,
+                    accessibilityLabel: selection.inspectorAccessibilityLabel
+                )
+            }
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(ShellColor.sheet)
         .inspectorColumnWidth(min: 280, ideal: 320, max: 420)
