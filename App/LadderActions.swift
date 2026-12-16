@@ -139,4 +139,56 @@ enum LadderActions {
         context.delete(ladder)
         try context.save()
     }
+
+    /// Flips exclusion. SwiftData records the change on the context undo manager.
+    static func toggleExclusion(_ shot: Shot, in context: ModelContext) throws {
+        shot.isExcluded.toggle()
+        let name = shot.isExcluded ? LadderCopy.excludeShot : LadderCopy.includeShot
+        context.undoManager?.setActionName(name)
+        try context.save()
+    }
+
+    /// Sets this load as the called node, or clears it when it is already the marked step.
+    static func toggleCalledNode(_ load: Load, in context: ModelContext) throws {
+        guard let ladder = load.loadTest else { return }
+        if ladder.calledNode?.persistentModelID == load.persistentModelID {
+            ladder.calledNode = nil
+        } else {
+            ladder.calledNode = load
+        }
+        context.undoManager?.setActionName(LadderCopy.callNode)
+        try context.save()
+    }
+
+    /// Replaces group size, AMP peaks, the first shot's cold-bore mark, and the note.
+    /// Charge, the shot list, and exclusion flags stay as logged.
+    static func editStep(
+        _ load: Load,
+        groupSize: Double?,
+        ampPeaks: [Double],
+        firstShotIsColdBore: Bool,
+        note: String,
+        in context: ModelContext
+    ) throws {
+        load.groupSize = groupSize
+        load.note = note
+        if let first = load.shots.min(by: { $0.index < $1.index }) {
+            first.isColdBore = firstShotIsColdBore
+        }
+        let threshold = load.loadTest?.ampFlagLbf ?? 80
+        for peak in Array(load.ampPeaks) {
+            context.delete(peak)
+        }
+        for (offset, peak) in ampPeaks.enumerated() {
+            let row = AmpPeak(
+                caseIndex: offset + 1,
+                peakLbf: peak,
+                isFlagged: peak >= threshold
+            )
+            context.insert(row)
+            row.load = load
+        }
+        context.undoManager?.setActionName(LadderCopy.editStep)
+        try context.save()
+    }
 }

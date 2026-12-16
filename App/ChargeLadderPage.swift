@@ -7,30 +7,45 @@ struct ChargeLadderPage: View {
     let hasCartridges: Bool
     let cartridge: Cartridge?
     @Binding var selectedStepID: PersistentIdentifier?
+    @Binding var layout: LadderLayout
     var onNewCartridge: () -> Void
     var onStartLadder: () -> Void
     var onLogGroup: () -> Void
+    var onEditStep: () -> Void
     var onDeleteStep: (PersistentIdentifier) -> Void
 
     var body: some View {
         if let cartridge {
             if let ladder = LadderActions.currentLadder(for: cartridge) {
-                VStack(alignment: .leading, spacing: 16) {
-                    header(cartridge, ladder)
-                    if orderedSteps(ladder).isEmpty {
-                        empty(
-                            LadderCopy.noStepsTitle,
-                            LadderCopy.noStepsLine,
-                            button: LadderCopy.logGroup,
-                            action: onLogGroup
-                        )
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    } else {
-                        rows(ladder)
+                GeometryReader { proxy in
+                    VStack(alignment: .leading, spacing: 16) {
+                        header(cartridge, ladder)
+                        if orderedSteps(ladder).isEmpty {
+                            empty(
+                                LadderCopy.noStepsTitle,
+                                LadderCopy.noStepsLine,
+                                button: LadderCopy.logGroup,
+                                action: onLogGroup
+                            )
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        } else if layout == .cards {
+                            ScrollView {
+                                LadderCardsView(
+                                    ladder: ladder,
+                                    steps: orderedSteps(ladder),
+                                    columnCount: CardGrid.columns(forWidth: proxy.size.width),
+                                    selectedStepID: $selectedStepID,
+                                    onEditStep: { _ in onEditStep() },
+                                    onDeleteStep: onDeleteStep
+                                )
+                            }
+                        } else {
+                            rows(ladder)
+                        }
                     }
+                    .padding(20)
+                    .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
                 }
-                .padding(20)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             } else {
                 empty(
                     LadderCopy.noLadderTitle,
@@ -76,10 +91,14 @@ struct ChargeLadderPage: View {
 
     private func header(_ cartridge: Cartridge, _ ladder: LoadTest) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(cartridge.name)
-                .font(.system(size: 11, design: .monospaced))
-                .textCase(.uppercase)
-                .foregroundStyle(.secondary)
+            HStack(alignment: .center, spacing: 12) {
+                Text(cartridge.name)
+                    .font(.system(size: 11, design: .monospaced))
+                    .textCase(.uppercase)
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 8)
+                layoutPicker
+            }
             Text(LadderCopy.chargeLadderTitle)
                 .font(.system(size: 24, weight: .regular, design: .serif))
                 .foregroundStyle(ShellColor.ink)
@@ -104,9 +123,33 @@ struct ChargeLadderPage: View {
             if !ladder.sessionNote.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 Text(LadderCopy.sessionNotesLine(ladder.sessionNote))
             }
-            Text(LadderCopy.noNodeMarked)
+            ForEach(Array(nodeLines(ladder).enumerated()), id: \.offset) { _, line in
+                Text(line)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func nodeLines(_ ladder: LoadTest) -> [String] {
+        NodeLines.make(
+            markedCharge: ladder.calledNode?.charge,
+            suggestedCharge: ladder.suggestedNode?.charge
+        )
+    }
+
+    private var layoutPicker: some View {
+        Picker(LadderCopy.rows, selection: $layout) {
+            Text(LadderCopy.rows)
+                .tag(LadderLayout.rows)
+                .accessibilityIdentifier(LadderID.layoutRows)
+            Text(LadderCopy.cards)
+                .tag(LadderLayout.cards)
+                .accessibilityIdentifier(LadderID.layoutCards)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+        .accessibilityIdentifier(LadderID.layoutPicker)
     }
 
     private func chip(_ title: String, _ value: String) -> some View {
@@ -151,12 +194,28 @@ struct ChargeLadderPage: View {
             TableColumn(LadderCopy.columnAMP) { load in
                 ampCell(load, threshold: ladder.ampFlagLbf)
             }
-            TableColumn(LadderCopy.columnNode) { _ in
-                Text("")
+            TableColumn(LadderCopy.columnNode) { (load: Load) in
+                if isMarked(load, on: ladder) {
+                    Text(LadderCopy.nodeBadge)
+                        .font(.system(size: 11, weight: .semibold))
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(ShellColor.brass, in: Capsule())
+                        .foregroundStyle(ShellColor.ink)
+                } else {
+                    Text("")
+                }
             }
         }
         .accessibilityIdentifier(LadderID.ladderRows)
-        .contextMenu(forSelectionType: PersistentIdentifier.self) { ids in
+        .contextMenu(forSelectionType: PersistentIdentifier.self) { (ids: Set<PersistentIdentifier>) in
+            Button(LadderCopy.editStepMenu) {
+                if let id = ids.first {
+                    selectedStepID = id
+                    onEditStep()
+                }
+            }
+            .disabled(ids.isEmpty)
             Button(LadderCopy.deleteStepMenu) {
                 if let id = ids.first {
                     onDeleteStep(id)
@@ -164,6 +223,10 @@ struct ChargeLadderPage: View {
             }
             .disabled(ids.isEmpty)
         }
+    }
+
+    private func isMarked(_ load: Load, on ladder: LoadTest) -> Bool {
+        ladder.calledNode?.persistentModelID == load.persistentModelID
     }
 
     private func number(_ text: String) -> some View {

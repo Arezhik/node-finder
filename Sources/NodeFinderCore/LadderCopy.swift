@@ -206,6 +206,65 @@ public enum LadderCopy {
     public static let storeFailureLine = "The data file could not be opened. Nothing was deleted. Quit, then check that the disk has free space and that the file is still there:"
     public static let quit = "Quit"
     public static let cartridgeMenu = "Cartridge"
+
+    public static let rows = "Rows"
+    public static let cards = "Cards"
+    public static let nodeBadge = "Node"
+    public static let flagWord = "flag"
+    public static let loadEyebrow = "LOAD"
+    public static let loadWord = "Load"
+    public static let callNode = "Call node"
+    public static let nodeCalled = "Node called"
+    public static let shots = "Shots"
+    public static let clickShotToExclude = "Click a shot to exclude it"
+    public static let cold = "Cold"
+    public static let noShotsKept = "No shots kept"
+    public static let noShotsInLoad = "No shots in this load."
+    public static let noAmpPeaks = "No AMP peaks logged."
+    public static let volume = "Volume"
+    public static let editStep = "Edit Step"
+    public static let editStepLead = "Change the group size, AMP peaks, cold-bore mark and note. Charge and shots stay as logged."
+    public static let save = "Save"
+    public static let showRows = "Show Rows"
+    public static let showCards = "Show Cards"
+    public static let includeShot = "Include"
+    public static let excludeShot = "Exclude"
+
+    public static func nodeMarkedAt(charge: String) -> String {
+        "Node marked at \(charge) gr."
+    }
+
+    public static func ruleSuggests(charge: String) -> String {
+        "Rule suggests \(charge) gr."
+    }
+
+    public static func inspectorCharge(_ charge: String) -> String {
+        "Charge \(charge) gr"
+    }
+
+    public static func ampFlagLine(threshold: String) -> String {
+        "Peak force by case. Flag line at \(threshold) lbf."
+    }
+
+    public static func caseLabel(_ number: Int) -> String {
+        "Case \(number)"
+    }
+
+    public static func ampWarning(caseNumber: Int, lbf: String) -> String {
+        "Case \(caseNumber) peaked at \(lbf) lbf. Outside the prep band."
+    }
+
+    public static func noteLine(_ note: String) -> String {
+        "Note: \(note)"
+    }
+
+    public static func excludedVelocities(_ velocities: String, coldBore: Bool) -> String {
+        if coldBore {
+            "Excluded \(velocities) \u{00B7} cold bore"
+        } else {
+            "Excluded \(velocities)"
+        }
+    }
 }
 
 /// Why a Garmin import did not produce a shot table. Core stays free of the importer module.
@@ -258,6 +317,29 @@ public enum LadderID {
     public static let chargeLadderEmptyStateAction = "nodeFinder.page.chargeLadder.emptyState.action"
     public static let toolbarLogGroup = "nodeFinder.toolbar.logGroup"
     public static let ladderRows = "nodeFinder.ladder.rows"
+    public static let ladderCards = "nodeFinder.ladder.cards"
+    public static let layoutPicker = "nodeFinder.page.chargeLadder.layoutPicker"
+    public static let layoutRows = "nodeFinder.page.chargeLadder.layoutPicker.rows"
+    public static let layoutCards = "nodeFinder.page.chargeLadder.layoutPicker.cards"
+
+    public static let inspectorHeader = "nodeFinder.inspector.header"
+    public static let inspectorCallNode = "nodeFinder.inspector.callNode"
+    public static let inspectorStats = "nodeFinder.inspector.stats"
+    public static let inspectorChronograph = "nodeFinder.inspector.chronograph"
+    public static let inspectorExcludedLine = "nodeFinder.inspector.excludedLine"
+    public static let inspectorAmp = "nodeFinder.inspector.amp"
+    public static let inspectorAmpWarning = "nodeFinder.inspector.ampWarning"
+    public static let inspectorCasePrep = "nodeFinder.inspector.casePrep"
+    public static let inspectorNote = "nodeFinder.inspector.note"
+
+    public static let editStepSheet = "nodeFinder.editStep.sheet"
+    public static let editStepGroupSize = "nodeFinder.editStep.groupSize"
+    public static let editStepAmpPeaks = "nodeFinder.editStep.ampPeaks"
+    public static let editStepColdBore = "nodeFinder.editStep.coldBore"
+    public static let editStepNote = "nodeFinder.editStep.note"
+    public static let editStepCancel = "nodeFinder.editStep.cancel"
+    public static let editStepSave = "nodeFinder.editStep.save"
+    public static let editStepWarning = "nodeFinder.editStep.warning"
 
     public static let newCartridgeSheet = "nodeFinder.newCartridge.sheet"
     public static let newCartridgeName = "nodeFinder.newCartridge.name"
@@ -331,5 +413,9 @@ public enum LadderID {
 
     public static func logGroupShot(_ number: Int) -> String {
         "nodeFinder.logGroup.shot.\(number)"
+    }
+
+    public static func inspectorShot(_ number: Int) -> String {
+        "nodeFinder.inspector.shot.\(number)"
     }
 }

@@ -4,6 +4,10 @@ All notable changes to this app. Format: https://keepachangelog.com/en/1.1.0/ Ve
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15 (build 5)
+### Added
+- Phase 3 PR C: log a ladder, part 2 (cards view and switcher, node badge and lines, load inspector with shot exclusion, AMP warning and Call node, Edit Step, minimum size).
+
 ## [0.2.0] - 2026-12-15 (build 4)
 ### Added
 - Phase 3 PR B: log a ladder, part 1 (cartridge list, New Cartridge, Start a Charge Ladder, Log Group with Garmin import and shot picker, Rows view, deletes).

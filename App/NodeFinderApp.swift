@@ -10,7 +10,9 @@ struct NodeFinderApp: App {
 
     init() {
         do {
-            container = try NodeFinderStore.makeContainer()
+            let opened = try NodeFinderStore.makeContainer()
+            opened.mainContext.undoManager = UndoManager()
+            container = opened
         } catch {
             container = nil
         }
