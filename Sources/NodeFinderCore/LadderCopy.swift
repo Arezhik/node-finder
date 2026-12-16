@@ -209,7 +209,7 @@ public enum LadderCopy {
 }
 
 /// Why a Garmin import did not produce a shot table. Core stays free of the importer module.
-public enum LadderImportFailure: Sendable, Equatable {
+public enum LadderImportFailure: Error, Sendable, Equatable {
     case unreadable
     case noPermission(fileName: String)
     case noWorksheet

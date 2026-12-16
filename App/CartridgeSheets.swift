@@ -30,7 +30,7 @@ struct LadderFieldMessage: View {
     var warning = false
 
     var body: some View {
-        if let message {
+        if message != nil {
             messageText
         }
     }

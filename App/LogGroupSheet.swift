@@ -191,34 +191,39 @@ struct LogGroupSheet: View {
         }
     }
 
+    private struct ShotPickerRow: Identifiable {
+        let index: Int
+        var id: Int { index }
+    }
+
     private func shotTable(_ session: XeroSession) -> some View {
-        Table(session.shots.indices, id: \.self) {
-            TableColumn("") { index in
+        Table(session.shots.indices.map { ShotPickerRow(index: $0) }) {
+            TableColumn("") { (row: ShotPickerRow) in
                 Toggle(
                     "",
                     isOn: Binding(
-                        get: { checklist.isChecked(index) },
-                        set: { _ in checklist.toggle(index) }
+                        get: { checklist.isChecked(row.index) },
+                        set: { _ in checklist.toggle(row.index) }
                     )
                 )
                 .toggleStyle(.checkbox)
                 .labelsHidden()
-                .accessibilityIdentifier(LadderID.logGroupShot(session.shots[index].number))
+                .accessibilityIdentifier(LadderID.logGroupShot(session.shots[row.index].number))
             }
-            TableColumn(LadderCopy.shotNumber) { index in
-                Text("\(session.shots[index].number)")
+            TableColumn(LadderCopy.shotNumber) { (row: ShotPickerRow) in
+                Text("\(session.shots[row.index].number)")
                     .monospacedDigit()
             }
-            TableColumn(LadderCopy.speedFPS) { index in
-                Text(LadderNumber.fps(session.shots[index].fps))
+            TableColumn(LadderCopy.speedFPS) { (row: ShotPickerRow) in
+                Text(LadderNumber.fps(session.shots[row.index].fps))
                     .monospacedDigit()
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            TableColumn(LadderCopy.time) { index in
-                Text(timeText(session.shots[index].time))
+            TableColumn(LadderCopy.time) { (row: ShotPickerRow) in
+                Text(timeText(session.shots[row.index].time))
             }
-            TableColumn(LadderCopy.shotNotes) { index in
-                Text(session.shots[index].note)
+            TableColumn(LadderCopy.shotNotes) { (row: ShotPickerRow) in
+                Text(session.shots[row.index].note)
             }
         }
         .frame(minHeight: 180)
@@ -383,7 +388,7 @@ private enum GarminFileImport {
         } catch let error as XeroImportError {
             return .failure(map(error, fileName: url.lastPathComponent))
         } catch {
-            return .failure(.unreadable)
+            return .failure(LadderImportFailure.unreadable)
         }
     }
 
