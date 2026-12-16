@@ -19,6 +19,11 @@ public final class LoadTest {
     public var method: String = ""
     public var crimp: String = ""
     public var seating: String = ""
+    public var bulletText: String = ""
+    public var powderText: String = ""
+    public var primerText: String = ""
+    public var brassText: String = ""
+    public var ampFlagLbf: Double = 80
 
     public var bulletLot: ComponentLot?
     public var powderLot: ComponentLot?
@@ -38,7 +43,21 @@ public final class LoadTest {
     public var suggestedNode: Load? {
         let steps = loads.compactMap { $0.chargeStep() }
         guard let suggestion = evaluateNodeRule(steps: steps).suggestion else { return nil }
-        return loads.first { $0.charge == suggestion.nodeCharge }
+        return loads
+            .sorted { lhs, rhs in
+                switch (lhs.charge, rhs.charge) {
+                case let (left?, right?):
+                    return left < right
+                case (.some, nil):
+                    return true
+                case (nil, _):
+                    return false
+                }
+            }
+            .first { load in
+                guard let charge = load.charge else { return false }
+                return abs(charge - suggestion.nodeCharge) <= 0.0001
+            }
     }
 
     public init(
@@ -53,7 +72,12 @@ public final class LoadTest {
         mandrel: String = "",
         method: String = "",
         crimp: String = "",
-        seating: String = ""
+        seating: String = "",
+        bulletText: String = "",
+        powderText: String = "",
+        primerText: String = "",
+        brassText: String = "",
+        ampFlagLbf: Double = 80
     ) {
         self.date = date
         self.distance = distance
@@ -67,6 +91,11 @@ public final class LoadTest {
         self.method = method
         self.crimp = crimp
         self.seating = seating
+        self.bulletText = bulletText
+        self.powderText = powderText
+        self.primerText = primerText
+        self.brassText = brassText
+        self.ampFlagLbf = ampFlagLbf
     }
 }
 #endif

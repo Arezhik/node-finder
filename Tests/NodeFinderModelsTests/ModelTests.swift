@@ -215,6 +215,123 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(try context.fetchCount(FetchDescriptor<SeatingDepthTest>()), 0)
     }
 
+    func testPhaseThreeFieldsDefaultAndRoundTrip() throws {
+        let fresh = LoadTest()
+        XCTAssertEqual(fresh.ampFlagLbf, 80)
+        XCTAssertEqual(fresh.bulletText, "")
+        XCTAssertEqual(fresh.powderText, "")
+        XCTAssertEqual(fresh.primerText, "")
+        XCTAssertEqual(fresh.brassText, "")
+        XCTAssertNil(Shot().time)
+        XCTAssertEqual(Load().importSourceName, "")
+
+        let container = try NodeFinderStore.makeContainer(inMemory: true)
+        let context = ModelContext(container)
+        let when = Date(timeIntervalSince1970: 1_700_000_000)
+        let ladder = LoadTest(
+            bulletText: "Berger 140 Hybrid lot 123",
+            powderText: "H4350 lot 9",
+            primerText: "CCI 450",
+            brassText: "Lapua lot 4",
+            ampFlagLbf: 96
+        )
+        let load = Load(charge: 41.7, importSourceName: "session.xlsx")
+        load.shots = [Shot(index: 0, fps: 2800, time: when)]
+        ladder.loads = [load]
+        context.insert(ladder)
+        try context.save()
+
+        let stored = try XCTUnwrap(try context.fetch(FetchDescriptor<LoadTest>()).first)
+        XCTAssertEqual(stored.bulletText, "Berger 140 Hybrid lot 123")
+        XCTAssertEqual(stored.powderText, "H4350 lot 9")
+        XCTAssertEqual(stored.primerText, "CCI 450")
+        XCTAssertEqual(stored.brassText, "Lapua lot 4")
+        XCTAssertEqual(stored.ampFlagLbf, 96)
+        XCTAssertEqual(stored.loads.first?.importSourceName, "session.xlsx")
+        XCTAssertEqual(stored.loads.first?.shots.first?.time, when)
+    }
+
+    func testSuggestedNodeMatchesOutOfOrderArithmeticCharges() throws {
+        let container = try NodeFinderStore.makeContainer(inMemory: true)
+        let context = ModelContext(container)
+        let ladder = LoadTest()
+        let firstCharge = 40.0 + 1.7
+        let nodeCharge = firstCharge + 0.3
+        let riseCharge = nodeCharge + 0.3
+
+        func step(_ charge: Double, fps: Double, note: String) -> Load {
+            let load = Load()
+            load.charge = charge
+            load.note = note
+            load.shots = (0..<5).map { index in
+                let shot = Shot()
+                shot.index = index
+                shot.fps = fps
+                return shot
+            }
+            return load
+        }
+
+        ladder.loads = [
+            step(riseCharge, fps: 2825, note: "rise"),
+            step(nodeCharge, fps: 2800, note: "node"),
+            step(firstCharge, fps: 2804, note: "first"),
+        ]
+        context.insert(ladder)
+        try context.save()
+
+        let stored = try XCTUnwrap(try context.fetch(FetchDescriptor<LoadTest>()).first)
+        let suggested = try XCTUnwrap(stored.suggestedNode)
+        XCTAssertEqual(suggested.note, "node")
+        XCTAssertEqual(suggested.charge ?? -1, nodeCharge, accuracy: 0.0001)
+    }
+
+    func testLightweightMigrationFromFrozenV2() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("NodeFinderMigration-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let storeURL = directory.appendingPathComponent("NodeFinder.store")
+
+        try writeFrozenV2(at: storeURL)
+
+        let migrated = try NodeFinderStore.makeContainer(at: storeURL)
+        let context = ModelContext(migrated)
+        let cartridges = try context.fetch(FetchDescriptor<Cartridge>())
+        XCTAssertEqual(cartridges.count, 1)
+        XCTAssertEqual(cartridges.first?.name, ".308 Winchester")
+        let ladders = try context.fetch(FetchDescriptor<LoadTest>())
+        XCTAssertEqual(ladders.count, 1)
+        let ladder = try XCTUnwrap(ladders.first)
+        XCTAssertEqual(ladder.purpose, "charge ladder")
+        XCTAssertEqual(ladder.ampFlagLbf, 80)
+        XCTAssertEqual(ladder.bulletText, "")
+        XCTAssertEqual(ladder.powderText, "")
+        XCTAssertEqual(ladder.primerText, "")
+        XCTAssertEqual(ladder.brassText, "")
+        XCTAssertEqual(ladder.cartridge?.name, ".308 Winchester")
+    }
+
+    private func writeFrozenV2(at storeURL: URL) throws {
+        let schema = Schema(versionedSchema: NodeFinderSchemaV2.self)
+        let configuration = ModelConfiguration(
+            "NodeFinder",
+            schema: schema,
+            url: storeURL,
+            cloudKitDatabase: .none
+        )
+        let container = try ModelContainer(for: schema, configurations: [configuration])
+        let context = ModelContext(container)
+        let cartridge = NodeFinderSchemaV2.Cartridge()
+        cartridge.name = ".308 Winchester"
+        let ladder = NodeFinderSchemaV2.LoadTest()
+        ladder.purpose = "charge ladder"
+        ladder.cartridge = cartridge
+        context.insert(cartridge)
+        context.insert(ladder)
+        try context.save()
+    }
+
     func testStoreURLIsNamedNodeFinderStore() {
         let url = NodeFinderStore.storeURL
         XCTAssertEqual(url.lastPathComponent, "NodeFinder.store")

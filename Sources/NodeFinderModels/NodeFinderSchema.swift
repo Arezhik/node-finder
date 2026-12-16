@@ -16,9 +16,9 @@ public enum NodeFinderSchemaV1: VersionedSchema {
     }
 }
 
-/// Phase-2 schema: the placeholder plus the cartridge, ladder, and library models.
-public enum NodeFinderSchemaV2: VersionedSchema {
-    public static var versionIdentifier: Schema.Version { Schema.Version(2, 0, 0) }
+/// Phase-3 schema: the live models, including lot text, the AMP flag, shot time, and import source.
+public enum NodeFinderSchemaV3: VersionedSchema {
+    public static var versionIdentifier: Schema.Version { Schema.Version(3, 0, 0) }
 
     public static var models: [any PersistentModel.Type] {
         [
@@ -39,16 +39,21 @@ public enum NodeFinderSchemaV2: VersionedSchema {
 
 public enum NodeFinderMigrationPlan: SchemaMigrationPlan {
     public static var schemas: [any VersionedSchema.Type] {
-        [NodeFinderSchemaV1.self, NodeFinderSchemaV2.self]
+        [NodeFinderSchemaV1.self, NodeFinderSchemaV2.self, NodeFinderSchemaV3.self]
     }
 
     public static var stages: [MigrationStage] {
-        [migrateV1toV2]
+        [migrateV1toV2, migrateV2toV3]
     }
 
     public static let migrateV1toV2 = MigrationStage.lightweight(
         fromVersion: NodeFinderSchemaV1.self,
         toVersion: NodeFinderSchemaV2.self
+    )
+
+    public static let migrateV2toV3 = MigrationStage.lightweight(
+        fromVersion: NodeFinderSchemaV2.self,
+        toVersion: NodeFinderSchemaV3.self
     )
 }
 
@@ -70,7 +75,7 @@ public enum NodeFinderStore {
 
     /// CloudKit stays off. Pass `inMemory` for tests (no URL).
     public static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: NodeFinderSchemaV2.self)
+        let schema = Schema(versionedSchema: NodeFinderSchemaV3.self)
         let configuration: ModelConfiguration
         if inMemory {
             configuration = ModelConfiguration(
@@ -92,6 +97,26 @@ public enum NodeFinderStore {
                 cloudKitDatabase: .none
             )
         }
+        return try ModelContainer(
+            for: schema,
+            migrationPlan: NodeFinderMigrationPlan.self,
+            configurations: [configuration]
+        )
+    }
+
+    /// On-disk store at `url`, using the same configuration and migration plan.
+    public static func makeContainer(at url: URL) throws -> ModelContainer {
+        let schema = Schema(versionedSchema: NodeFinderSchemaV3.self)
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        let configuration = ModelConfiguration(
+            "NodeFinder",
+            schema: schema,
+            url: url,
+            cloudKitDatabase: .none
+        )
         return try ModelContainer(
             for: schema,
             migrationPlan: NodeFinderMigrationPlan.self,
