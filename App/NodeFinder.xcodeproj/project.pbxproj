@@ -8,48 +8,66 @@
 
 /* Begin PBXBuildFile section */
 		083672E947F856482BD07E1F /* XeroSheetParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B5893EC948EA7D69B872D4 /* XeroSheetParserTests.swift */; };
+		0AF86C8C39CD0ACAFC759BE3 /* LogGroupSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36B51D193C19439289CA532 /* LogGroupSheet.swift */; };
 		13C2A4ECB1FC427595267F04 /* NodeFinderImport in Frameworks */ = {isa = PBXBuildFile; productRef = 536E22FADD5AC2EF8C56DD3C /* NodeFinderImport */; };
+		1827481B9374EF11A3633CB0 /* LadderAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F56529177026859628845B3 /* LadderAlerts.swift */; };
 		221A07C0DAF313B4D8C7481D /* NodeFinderImport in Frameworks */ = {isa = PBXBuildFile; productRef = 526C217242478CA38628554F /* NodeFinderImport */; };
 		235CCE1F1DA533C8321E5096 /* AmpPeakListParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC8BB0C653EBBEFA3DB660A /* AmpPeakListParserTests.swift */; };
+		253C0989537F7BAFF1A2EE6C /* StartLadderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA1DD606020091451AB92E1 /* StartLadderSheet.swift */; };
+		33D9622083533ECBDF6235C0 /* LadderFormsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5EAB0C9ABB08B85F76BD2E /* LadderFormsTests.swift */; };
 		38B6493C6E2A9C6B08E96BC8 /* RootSplitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */; };
 		39B3663A326FB54DDEF66BAB /* GroupStatisticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */; };
 		57FEE2A615F69E3F4F2AD780 /* NodeFinderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0DCDBA176321535917AF0205 /* NodeFinderCore */; };
+		58A298328CDA6375E6BAED1B /* LadderActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6777CB58F399D05B61E2DCC /* LadderActions.swift */; };
 		5BBA67DBC6D7E62DE1333836 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31B26216BADE5574F1F665C /* AppInfoTests.swift */; };
 		74CD987D8B65705B2A95741F /* ShellEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */; };
 		76AB79364B2CE4C8900CCCBB /* GarminSampleFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFC75B5810ECD0D33402B01 /* GarminSampleFixture.swift */; };
 		88A774A9FF7E81EBA7944272 /* ShellViewCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */; };
+		8D2D0143E37377B386B4D871 /* LadderFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A3D241F384CB157CE566A61 /* LadderFormattingTests.swift */; };
 		9CAA298000C2CF47F15D40DE /* NodeFinderModels in Frameworks */ = {isa = PBXBuildFile; productRef = FED8D04D0D115DBF9E245461 /* NodeFinderModels */; };
 		9EC28FC3CE31EEA50F19FA16 /* NodeFinderModels in Frameworks */ = {isa = PBXBuildFile; productRef = D23E051E1C7670D95D3D01A4 /* NodeFinderModels */; };
 		A4B8AA031C4F5B1AB46022D0 /* ShellPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3D88C1F4830D03503E746D /* ShellPageTests.swift */; };
 		A5B9935B38ECB3016F0FF291 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F102BF3001DB70BF353FE722 /* Assets.xcassets */; };
+		B002E7C3712D4F8405F4A04C /* ChargeLadderPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC68B61FBB6D3D46A9ECD353 /* ChargeLadderPage.swift */; };
 		B560EAF1B2793693D0B5A709 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A13939D32941FD946C141D /* ModelTests.swift */; };
 		D35DC84D05A8319DF1169660 /* NodeFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CEE513A870538357B97B220 /* NodeFinderApp.swift */; };
 		E5E12D55171513AD90869212 /* GarminXeroImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C276567EDD4006972D8FF06 /* GarminXeroImporterTests.swift */; };
 		F034C86634E992512781C9D9 /* NodeFinderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 29E7E264E4E999840EC0070E /* NodeFinderCore */; };
 		F05C946345E347263C85478C /* ShotRangeSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A18D959FD390C72311B17A2 /* ShotRangeSelectionTests.swift */; };
+		F0A18C0613DC0F76EE4B50D7 /* CartridgeSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003982A85857D9C137289A3B /* CartridgeSheets.swift */; };
 		F2C54D54F9C16292C6CC8348 /* NodeRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */; };
+		FB4F8027EFAE5948E13AC9B5 /* LadderCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8816AF3E2F9B6CE2816C3D9 /* LadderCommands.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		003982A85857D9C137289A3B /* CartridgeSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartridgeSheets.swift; sourceTree = "<group>"; };
 		06A13939D32941FD946C141D /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
 		0CEE513A870538357B97B220 /* NodeFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeFinderApp.swift; sourceTree = "<group>"; };
 		19B5893EC948EA7D69B872D4 /* XeroSheetParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XeroSheetParserTests.swift; sourceTree = "<group>"; };
 		2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeRuleTests.swift; sourceTree = "<group>"; };
 		2746F6413E9118B8E907F2A0 /* NodeFinderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NodeFinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4BA1DD606020091451AB92E1 /* StartLadderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartLadderSheet.swift; sourceTree = "<group>"; };
 		58DF42756777E7CBDDBABD49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6A3D241F384CB157CE566A61 /* LadderFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderFormattingTests.swift; sourceTree = "<group>"; };
 		6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootSplitView.swift; sourceTree = "<group>"; };
 		7A18D959FD390C72311B17A2 /* ShotRangeSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotRangeSelectionTests.swift; sourceTree = "<group>"; };
 		7C6457E39FEC1FF3ED5EDC98 /* NodeFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NodeFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellViewCommands.swift; sourceTree = "<group>"; };
 		9C276567EDD4006972D8FF06 /* GarminXeroImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminXeroImporterTests.swift; sourceTree = "<group>"; };
+		9F56529177026859628845B3 /* LadderAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderAlerts.swift; sourceTree = "<group>"; };
 		9FFC75B5810ECD0D33402B01 /* GarminSampleFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminSampleFixture.swift; sourceTree = "<group>"; };
 		AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupStatisticsTests.swift; sourceTree = "<group>"; };
 		BC9DFA234B8D888428C785F0 /* repo-wt-issue5 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "repo-wt-issue5"; path = ..; sourceTree = SOURCE_ROOT; };
+		BF5EAB0C9ABB08B85F76BD2E /* LadderFormsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderFormsTests.swift; sourceTree = "<group>"; };
 		C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellEmptyState.swift; sourceTree = "<group>"; };
 		CE3D88C1F4830D03503E746D /* ShellPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellPageTests.swift; sourceTree = "<group>"; };
 		CEC8BB0C653EBBEFA3DB660A /* AmpPeakListParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmpPeakListParserTests.swift; sourceTree = "<group>"; };
 		D31B26216BADE5574F1F665C /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
+		E6777CB58F399D05B61E2DCC /* LadderActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderActions.swift; sourceTree = "<group>"; };
+		E8816AF3E2F9B6CE2816C3D9 /* LadderCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderCommands.swift; sourceTree = "<group>"; };
+		EC68B61FBB6D3D46A9ECD353 /* ChargeLadderPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargeLadderPage.swift; sourceTree = "<group>"; };
 		F102BF3001DB70BF353FE722 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F36B51D193C19439289CA532 /* LogGroupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogGroupSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,11 +117,18 @@
 		AA1313E5F24CDD027999F0EA /* App */ = {
 			isa = PBXGroup;
 			children = (
+				003982A85857D9C137289A3B /* CartridgeSheets.swift */,
+				EC68B61FBB6D3D46A9ECD353 /* ChargeLadderPage.swift */,
 				58DF42756777E7CBDDBABD49 /* Info.plist */,
+				E6777CB58F399D05B61E2DCC /* LadderActions.swift */,
+				9F56529177026859628845B3 /* LadderAlerts.swift */,
+				E8816AF3E2F9B6CE2816C3D9 /* LadderCommands.swift */,
+				F36B51D193C19439289CA532 /* LogGroupSheet.swift */,
 				0CEE513A870538357B97B220 /* NodeFinderApp.swift */,
 				6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */,
 				C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */,
 				7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */,
+				4BA1DD606020091451AB92E1 /* StartLadderSheet.swift */,
 			);
 			name = App;
 			path = .;
@@ -145,6 +170,8 @@
 				CEC8BB0C653EBBEFA3DB660A /* AmpPeakListParserTests.swift */,
 				D31B26216BADE5574F1F665C /* AppInfoTests.swift */,
 				AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */,
+				6A3D241F384CB157CE566A61 /* LadderFormattingTests.swift */,
+				BF5EAB0C9ABB08B85F76BD2E /* LadderFormsTests.swift */,
 				2609E414DC5E0A694BEF3C15 /* NodeRuleTests.swift */,
 				CE3D88C1F4830D03503E746D /* ShellPageTests.swift */,
 				7A18D959FD390C72311B17A2 /* ShotRangeSelectionTests.swift */,
@@ -260,6 +287,8 @@
 				76AB79364B2CE4C8900CCCBB /* GarminSampleFixture.swift in Sources */,
 				E5E12D55171513AD90869212 /* GarminXeroImporterTests.swift in Sources */,
 				39B3663A326FB54DDEF66BAB /* GroupStatisticsTests.swift in Sources */,
+				8D2D0143E37377B386B4D871 /* LadderFormattingTests.swift in Sources */,
+				33D9622083533ECBDF6235C0 /* LadderFormsTests.swift in Sources */,
 				B560EAF1B2793693D0B5A709 /* ModelTests.swift in Sources */,
 				F2C54D54F9C16292C6CC8348 /* NodeRuleTests.swift in Sources */,
 				A4B8AA031C4F5B1AB46022D0 /* ShellPageTests.swift in Sources */,
@@ -272,10 +301,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F0A18C0613DC0F76EE4B50D7 /* CartridgeSheets.swift in Sources */,
+				B002E7C3712D4F8405F4A04C /* ChargeLadderPage.swift in Sources */,
+				58A298328CDA6375E6BAED1B /* LadderActions.swift in Sources */,
+				1827481B9374EF11A3633CB0 /* LadderAlerts.swift in Sources */,
+				FB4F8027EFAE5948E13AC9B5 /* LadderCommands.swift in Sources */,
+				0AF86C8C39CD0ACAFC759BE3 /* LogGroupSheet.swift in Sources */,
 				D35DC84D05A8319DF1169660 /* NodeFinderApp.swift in Sources */,
 				38B6493C6E2A9C6B08E96BC8 /* RootSplitView.swift in Sources */,
 				74CD987D8B65705B2A95741F /* ShellEmptyState.swift in Sources */,
 				88A774A9FF7E81EBA7944272 /* ShellViewCommands.swift in Sources */,
+				253C0989537F7BAFF1A2EE6C /* StartLadderSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,7 +333,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -309,7 +345,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.2.0;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;
@@ -332,7 +368,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -344,7 +380,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.1.2;
+				MARKETING_VERSION = 0.2.0;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;

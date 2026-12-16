@@ -4,6 +4,10 @@ All notable changes to this app. Format: https://keepachangelog.com/en/1.1.0/ Ve
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15 (build 4)
+### Added
+- Phase 3 PR B: log a ladder, part 1 (cartridge list, New Cartridge, Start a Charge Ladder, Log Group with Garmin import and shot picker, Rows view, deletes).
+
 ## [0.1.2] - 2026-12-14 (build 3)
 ### Fixed
 - Phase 3 PR A: Garmin Xero .xlsx import engine, AMP list parser and schema V3 (ladder AMP threshold, lot text fields); no visible change.
