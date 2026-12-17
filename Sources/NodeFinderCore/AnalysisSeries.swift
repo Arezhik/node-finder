@@ -41,7 +41,7 @@ public enum AnalysisMetric: String, Sendable, CaseIterable {
 /// One charge step on a metric chart. `value` is nil when that metric cannot
 /// be plotted. `segment` is the line segment; it increments after each missing
 /// value so neighbors on either side of a gap are not connected.
-public struct LadderChartPoint: Sendable, Equatable {
+public struct LadderChartPoint: Sendable, Equatable, Identifiable {
     public var id: String
     public var charge: Double
     public var value: Double?
@@ -72,7 +72,7 @@ public struct NodeBand: Sendable, Equatable {
 
 /// One load on the AMP-versus-SD scatter. Only steps with a sample SD and at
 /// least one AMP peak are included.
-public struct AmpSDPoint: Sendable, Equatable {
+public struct AmpSDPoint: Sendable, Equatable, Identifiable {
     public var id: String
     public var charge: Double
     public var sd: Double
@@ -222,6 +222,30 @@ public enum AnalysisCaption {
         let first = LadderNumber.charge(band.firstCharge)
         let node = LadderNumber.charge(band.nodeCharge)
         let rise = LadderNumber.charge(band.riseCharge)
-        return "\(first) and \(node) stay close, then \(rise) rises. That flat is the node."
+        return AnalysisCopy.captionRise(first: first, node: node, rise: rise)
+    }
+
+    /// Page caption for the selected metric.
+    /// FPS with a band uses the rise sentence. When the rise charge is not past
+    /// the node (the flat pair is the last two charges), the no-rise sentence is used.
+    /// FPS with no band is the empty-node sentence. Other metrics share one line.
+    /// `hasMarkedNode` is true when the marked charge was called by the shooter.
+    public static func make(band: NodeBand?, metric: AnalysisMetric, hasMarkedNode: Bool) -> String {
+        guard metric == .fps else {
+            return AnalysisCopy.captionOtherMetrics
+        }
+        guard let band else {
+            return AnalysisCopy.captionNoNode
+        }
+        let first = LadderNumber.charge(band.firstCharge)
+        let node = LadderNumber.charge(band.nodeCharge)
+        if band.riseCharge > band.nodeCharge + 0.001 {
+            let rise = LadderNumber.charge(band.riseCharge)
+            return AnalysisCopy.captionRise(first: first, node: node, rise: rise)
+        }
+        if hasMarkedNode {
+            return AnalysisCopy.captionNoRise(first: first, node: node)
+        }
+        return AnalysisCopy.captionNoRise(first: first, node: node)
     }
 }
