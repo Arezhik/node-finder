@@ -21,6 +21,7 @@
 		57FEE2A615F69E3F4F2AD780 /* NodeFinderCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0DCDBA176321535917AF0205 /* NodeFinderCore */; };
 		58A298328CDA6375E6BAED1B /* LadderActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6777CB58F399D05B61E2DCC /* LadderActions.swift */; };
 		5BBA67DBC6D7E62DE1333836 /* AppInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31B26216BADE5574F1F665C /* AppInfoTests.swift */; };
+		5D487DE8E130016C07699310 /* AnalysisSeriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 597FA48D27FC540F496F01E0 /* AnalysisSeriesTests.swift */; };
 		74CD987D8B65705B2A95741F /* ShellEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */; };
 		76AB79364B2CE4C8900CCCBB /* GarminSampleFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FFC75B5810ECD0D33402B01 /* GarminSampleFixture.swift */; };
 		88A774A9FF7E81EBA7944272 /* ShellViewCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F93CFF3B7291B6A74F4B3E9 /* ShellViewCommands.swift */; };
@@ -54,6 +55,7 @@
 		4BA1DD606020091451AB92E1 /* StartLadderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartLadderSheet.swift; sourceTree = "<group>"; };
 		5383035A75E46E2C89C1AF20 /* EditStepSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditStepSheet.swift; sourceTree = "<group>"; };
 		58DF42756777E7CBDDBABD49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		597FA48D27FC540F496F01E0 /* AnalysisSeriesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisSeriesTests.swift; sourceTree = "<group>"; };
 		697DC2C33351A8D0CE58FE8E /* LoadInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadInspectorView.swift; sourceTree = "<group>"; };
 		6A3D241F384CB157CE566A61 /* LadderFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderFormattingTests.swift; sourceTree = "<group>"; };
 		6F01243A23BBBDB9A30C0E8E /* RootSplitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootSplitView.swift; sourceTree = "<group>"; };
@@ -65,9 +67,9 @@
 		9FFC75B5810ECD0D33402B01 /* GarminSampleFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminSampleFixture.swift; sourceTree = "<group>"; };
 		AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupStatisticsTests.swift; sourceTree = "<group>"; };
 		BC119E1BF17F319BFA7A4D4C /* LadderInspectorLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderInspectorLogicTests.swift; sourceTree = "<group>"; };
-		BC9DFA234B8D888428C785F0 /* repo-wt-issue5 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "repo-wt-issue5"; path = ..; sourceTree = SOURCE_ROOT; };
 		BF5EAB0C9ABB08B85F76BD2E /* LadderFormsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LadderFormsTests.swift; sourceTree = "<group>"; };
 		C270B33D24899DAA6F1293F5 /* ShellEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellEmptyState.swift; sourceTree = "<group>"; };
+		C65D2BDF9EC6666880509004 /* repo-wt-issue6 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "repo-wt-issue6"; path = ..; sourceTree = SOURCE_ROOT; };
 		CE3D88C1F4830D03503E746D /* ShellPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellPageTests.swift; sourceTree = "<group>"; };
 		CEC8BB0C653EBBEFA3DB660A /* AmpPeakListParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmpPeakListParserTests.swift; sourceTree = "<group>"; };
 		D31B26216BADE5574F1F665C /* AppInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoTests.swift; sourceTree = "<group>"; };
@@ -161,7 +163,7 @@
 		DF2E8A128F14DBA6F45BCA34 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				BC9DFA234B8D888428C785F0 /* repo-wt-issue5 */,
+				C65D2BDF9EC6666880509004 /* repo-wt-issue6 */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -179,6 +181,7 @@
 			isa = PBXGroup;
 			children = (
 				CEC8BB0C653EBBEFA3DB660A /* AmpPeakListParserTests.swift */,
+				597FA48D27FC540F496F01E0 /* AnalysisSeriesTests.swift */,
 				D31B26216BADE5574F1F665C /* AppInfoTests.swift */,
 				AF31E57C9E15BB05559100C5 /* GroupStatisticsTests.swift */,
 				6A3D241F384CB157CE566A61 /* LadderFormattingTests.swift */,
@@ -295,6 +298,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				235CCE1F1DA533C8321E5096 /* AmpPeakListParserTests.swift in Sources */,
+				5D487DE8E130016C07699310 /* AnalysisSeriesTests.swift in Sources */,
 				5BBA67DBC6D7E62DE1333836 /* AppInfoTests.swift in Sources */,
 				76AB79364B2CE4C8900CCCBB /* GarminSampleFixture.swift in Sources */,
 				E5E12D55171513AD90869212 /* GarminXeroImporterTests.swift in Sources */,
@@ -349,7 +353,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -361,7 +365,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.3.0;
+				MARKETING_VERSION = 0.3.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;
@@ -384,7 +388,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -396,7 +400,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 0.3.0;
+				MARKETING_VERSION = 0.3.1;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arezhik.NodeFinder;
 				PRODUCT_NAME = NodeFinder;
