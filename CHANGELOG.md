@@ -4,6 +4,10 @@ All notable changes to this app. Format: https://keepachangelog.com/en/1.1.0/ Ve
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16 (build 6)
+### Fixed
+- Phase 4 PR A: analysis chart data in NodeFinderCore (ladder series per metric, node band, AMP vs SD points, plot rules, caption).
+
 ## [0.3.0] - 2026-12-15 (build 5)
 ### Added
 - Phase 3 PR C: log a ladder, part 2 (cards view and switcher, node badge and lines, load inspector with shot exclusion, AMP warning and Call node, Edit Step, minimum size).
