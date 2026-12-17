@@ -5,9 +5,9 @@ final class AppInfoTests: XCTestCase {
     func testAppIdentity() {
         XCTAssertEqual(AppInfo.name, "Node Finder")
         XCTAssertEqual(AppInfo.bundleIdentifier, "com.arezhik.NodeFinder")
-        XCTAssertEqual(AppInfo.marketingVersion, "0.3.0")
-        XCTAssertEqual(AppInfo.buildNumber, 5)
-        XCTAssertEqual(AppInfo.versionLabel, "0.3.0 (5)")
+        XCTAssertEqual(AppInfo.marketingVersion, "0.4.0")
+        XCTAssertEqual(AppInfo.buildNumber, 7)
+        XCTAssertEqual(AppInfo.versionLabel, "0.4.0 (7)")
     }
 
     func testSevenTitlesInOrder() {
@@ -42,8 +42,8 @@ final class AppInfoTests: XCTestCase {
                 "Charge ladder steps you log will appear here.",
                 "No Seating Depth Test",
                 "Seating depth steps you log will appear here.",
-                "No Analysis Yet",
-                "Nodes and trends from your ladders will appear here.",
+                "Not enough to plot",
+                "Log a charge ladder to compare FPS, SD and AMP force for this cartridge.",
                 "No Components",
                 "Bullets, powders, primers and brass you add will appear here.",
                 "No Recipes",
@@ -82,10 +82,10 @@ final class AppInfoTests: XCTestCase {
             ShellPage.seatingDepth.inspectorLine,
             "Select a load in the ladder to see its details."
         )
-        XCTAssertEqual(ShellPage.analysis.inspectorTitle, "Nothing Selected")
+        XCTAssertEqual(ShellPage.analysis.inspectorTitle, "No Load Selected")
         XCTAssertEqual(
             ShellPage.analysis.inspectorLine,
-            "Select a result to see its details."
+            "Click a point in a chart to see that load."
         )
         XCTAssertEqual(ShellPage.components.inspectorTitle, "Nothing Selected")
         XCTAssertEqual(
