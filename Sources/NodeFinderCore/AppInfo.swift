@@ -3,8 +3,8 @@
 public enum AppInfo: Sendable {
     public static let name = "Node Finder"
     public static let bundleIdentifier = "com.arezhik.NodeFinder"
-    public static let marketingVersion = "0.3.0"
-    public static let buildNumber = 5
+    public static let marketingVersion = "0.3.1"
+    public static let buildNumber = 6
 
     public static var versionLabel: String {
         "\(marketingVersion) (\(buildNumber))"
