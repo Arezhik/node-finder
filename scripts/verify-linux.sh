@@ -24,9 +24,13 @@ if [ "$#" -gt 0 ]; then
   exit 1
 fi
 
-echo "verify-linux: scope check (no charts, import, or network code)"
-if grep -R -n -E 'import (Charts|Network)|URLSession|NWConnection|NWBrowser' App Sources --include='*.swift'; then
-  echo "verify-linux: charts, import, or network code is out of scope" >&2
+echo "verify-linux: scope check (Swift Charts in App/ only, no network code)"
+if grep -R -n -E 'import Network|URLSession|NWConnection|NWBrowser' App Sources --include='*.swift'; then
+  echo "verify-linux: network code is out of scope" >&2
+  exit 1
+fi
+if grep -R -n -E 'import Charts' Sources --include='*.swift'; then
+  echo "verify-linux: Swift Charts belongs in App/ views only" >&2
   exit 1
 fi
 if grep -q 'com.apple.security.network' App/NodeFinder.entitlements; then

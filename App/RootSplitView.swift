@@ -14,6 +14,8 @@ struct RootSplitView: View {
     @State private var selectedStepID: PersistentIdentifier?
     /// Cards is the default. Not stored across launches.
     @State private var ladderLayout: LadderLayout = .cards
+    /// Analysis metric is per window, not per cartridge. A new window starts on FPS.
+    @State private var analysisMetric: AnalysisMetric = .fps
     @State private var showingNewCartridge = false
     @State private var showingRename = false
     @State private var showingStartLadder = false
@@ -300,6 +302,17 @@ struct RootSplitView: View {
                         showingDeleteStep = true
                     }
                 )
+            } else if selection == .analysis {
+                AnalysisPage(
+                    cartridge: selectedCartridge,
+                    ladder: currentLadder,
+                    metric: $analysisMetric,
+                    selectedStepID: $selectedStepID,
+                    onSelectLoad: { id in
+                        selectedStepID = id
+                        inspectorPresented = true
+                    }
+                )
             } else {
                 ShellEmptyState(
                     symbolName: selection.emptySymbolName,
@@ -337,7 +350,9 @@ struct RootSplitView: View {
 
     private var inspector: some View {
         Group {
-            if selection == .chargeLadder, let load = selectedLoad, let ladder = currentLadder {
+            if (selection == .chargeLadder || selection == .analysis),
+               let load = selectedLoad,
+               let ladder = currentLadder {
                 LoadInspectorView(load: load, ladder: ladder)
             } else {
                 ShellEmptyState(

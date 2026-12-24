@@ -15,9 +15,17 @@ enum LadderModelToken {
 /// SwiftData writes for cartridges, ladders, and logged groups. Each call saves.
 @MainActor
 enum LadderActions {
+    /// Newest date wins. Equal dates break the tie by the load-test token, larger wins,
+    /// so the choice does not flip between launches.
     static func currentLadder(for cartridge: Cartridge) -> LoadTest? {
         cartridge.loadTests.max { lhs, rhs in
-            (lhs.date ?? .distantPast) < (rhs.date ?? .distantPast)
+            let leftDate = lhs.date ?? .distantPast
+            let rightDate = rhs.date ?? .distantPast
+            if leftDate != rightDate {
+                return leftDate < rightDate
+            }
+            return LadderModelToken.string(for: lhs.persistentModelID)
+                < LadderModelToken.string(for: rhs.persistentModelID)
         }
     }
 

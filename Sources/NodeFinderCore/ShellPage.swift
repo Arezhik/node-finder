@@ -57,7 +57,7 @@ public enum ShellPage: String, CaseIterable, Sendable, Equatable, Hashable, Iden
         case .library: "No Library Items"
         case .chargeLadder: "No Charge Ladder"
         case .seatingDepth: "No Seating Depth Test"
-        case .analysis: "No Analysis Yet"
+        case .analysis: "Not enough to plot"
         case .components: "No Components"
         case .recipes: "No Recipes"
         case .research: "No Research Notes"
@@ -73,7 +73,7 @@ public enum ShellPage: String, CaseIterable, Sendable, Equatable, Hashable, Iden
         case .seatingDepth:
             "Seating depth steps you log will appear here."
         case .analysis:
-            "Nodes and trends from your ladders will appear here."
+            "Log a charge ladder to compare FPS, SD and AMP force for this cartridge."
         case .components:
             "Bullets, powders, primers and brass you add will appear here."
         case .recipes:
@@ -88,9 +88,9 @@ public enum ShellPage: String, CaseIterable, Sendable, Equatable, Hashable, Iden
 
     public var inspectorTitle: String {
         switch self {
-        case .library, .analysis, .components, .recipes, .research:
+        case .library, .components, .recipes, .research:
             "Nothing Selected"
-        case .chargeLadder, .seatingDepth:
+        case .chargeLadder, .seatingDepth, .analysis:
             "No Load Selected"
         }
     }
@@ -102,7 +102,7 @@ public enum ShellPage: String, CaseIterable, Sendable, Equatable, Hashable, Iden
         case .chargeLadder, .seatingDepth:
             "Select a load in the ladder to see its details."
         case .analysis:
-            "Select a result to see its details."
+            "Click a point in a chart to see that load."
         case .components:
             "Select a component to see its details."
         case .recipes:

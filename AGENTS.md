@@ -22,7 +22,7 @@ Version strings live in `App/project.yml`, `App/NodeFinder.xcodeproj/project.pbx
 
 ## Scope that stays out until a later phase
 
-No charts, no network code, no Settings scene, no Help-menu extras, no license file, no release workflow, and no UI tests. Garmin Xero import lives in NodeFinderImport. Do not insert sample SwiftData rows. The shell always opens on Charge ladder. Page selection is not persisted.
+Charts use Swift Charts on the Analysis page only (App/ views; chart data in NodeFinderCore AnalysisSeries), no network code, no Settings scene, no Help-menu extras, no license file, no release workflow, and no UI tests. Garmin Xero import lives in NodeFinderImport. Do not insert sample SwiftData rows. The shell always opens on Charge ladder. Page selection is not persisted.
 
 ## Secrets
 
